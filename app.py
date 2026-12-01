@@ -6,4 +6,3 @@ def add(a, b):
 def subtract(a, b):
     """Soustrait b de a."""
     return a - b
-
