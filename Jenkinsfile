@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     // ============================================================
-    // VARIABLES D'ENVIRONNEMENT
+    // VARIABLES D'ENVIRONNEMENT JJKKK
     // ============================================================
     environment {
         PIP_CACHE_DIR = "${WORKSPACE}/.cache/pip"
