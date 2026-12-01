@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     // ============================================================
-    // VARIABLES D'ENVIRONNEMENT
+    // VARIABLES D'ENVIRONNEMENT JJKKK
     // ============================================================
     environment {
         PIP_CACHE_DIR = "${WORKSPACE}/.cache/pip"
@@ -86,11 +86,18 @@ pipeline {
         // STAGE 4 : DEPLOY
         // --------------------------------------------------------
         stage('Deploy') {
-	    when {                 
-		branch 'main'            
+	  //  when {                 
+	//	branch 'main'            
+	  //  }
+
+	    when {               
+		anyOf {                   
+			branch 'main'                   
+			changeRequest()               
+		}           
 	    } 
             steps {
-                // Validation manuelle avant le déploiement
+                // Validation manuelle avant le déploiement..........
                 input message: 'Déployer en production ?', ok: 'Déployer'
 
                 echo "Déploiement depuis la branche ${env.BRANCH_NAME}..."
