@@ -97,7 +97,7 @@ pipeline {
 		}           
 	    } 
             steps {
-                // Validation manuelle avant le déploiement...
+                // Validation manuelle avant le déploiement..........
                 input message: 'Déployer en production ?', ok: 'Déployer'
 
                 echo "Déploiement depuis la branche ${env.BRANCH_NAME}..."
