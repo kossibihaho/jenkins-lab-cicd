@@ -17,10 +17,13 @@ pipeline {
     }
 
     // ============================================================
-    // STAGES : Build -> Test -> Deploy
+    // STAGES : Build -> Lint -> Test -> Deploy
     // ============================================================
     stages {
 
+        // --------------------------------------------------------
+        // STAGE 1 : BUILD
+        // --------------------------------------------------------
         stage('Build') {
             steps {
                 echo 'Compilation du code Python...'
@@ -35,28 +38,33 @@ pipeline {
             }
         }
 
-	stage('Lint') {
-	    steps {
-        	echo 'Vérification du style avec flake8...'
+        // --------------------------------------------------------
+        // STAGE 2 : LINT
+        // --------------------------------------------------------
+        stage('Lint') {
+            steps {
+                echo 'Vérification du style avec flake8...'
 
-      	  	// 1. Créer l'environnement virtuel
-        	sh 'python3 -m venv .venv'
+                // 1. Créer l'environnement virtuel
+                sh 'python3 -m venv .venv'
 
-        	// 2. Installer flake8
-        	sh '.venv/bin/pip install flake8'
+                // 2. Installer flake8
+                sh '.venv/bin/pip install flake8'
 
-        	// 3. Vérifier le style du code Python
-        	sh '.venv/bin/flake8 app.py test_app.py --max-line-length=100'
-   	     }
-	}		
+                // 3. Vérifier le style du code Python
+                sh '.venv/bin/flake8 app.py test_app.py --max-line-length=100'
+            }
+        }
 
-
+        // --------------------------------------------------------
+        // STAGE 3 : TEST
+        // --------------------------------------------------------
         stage('Test') {
             steps {
                 // 1. Créer l'environnement virtuel
                 sh 'python3 -m venv .venv'
 
-                // 2. Installer les dépendances dans le venv
+                // 2. Installer les dépendances
                 sh '.venv/bin/pip install -r requirements.txt --cache-dir $PIP_CACHE_DIR'
 
                 // 3. Exécuter les tests avec pytest
@@ -74,15 +82,23 @@ pipeline {
             }
         }
 
-	stage('Deploy') {             
-	    steps {                 
-		// Équivalent de when: manual                 
-		input message: 'Déployer en production ?', ok: 'Déployer'      			echo "Déploiement depuis la branche ${env.BRANCH_NAME}..."                 	echo 'Déploiement simulé terminé.'             
-	    }  
-	}   
+        // --------------------------------------------------------
+        // STAGE 4 : DEPLOY
+        // --------------------------------------------------------
+        stage('Deploy') {
+            steps {
+                // Validation manuelle avant le déploiement
+                input message: 'Déployer en production ?', ok: 'Déployer'
+
+                echo "Déploiement depuis la branche ${env.BRANCH_NAME}..."
+
+                echo 'Déploiement simulé terminé.'
+            }
+        }
+    }
 
     // ============================================================
-    // POST : actions finales
+    // POST : ACTIONS FINALES
     // ============================================================
     post {
         success {
