@@ -86,6 +86,9 @@ pipeline {
         // STAGE 4 : DEPLOY
         // --------------------------------------------------------
         stage('Deploy') {
+	    when {                 
+		branch 'main'            
+	    } 
             steps {
                 // Validation manuelle avant le déploiement
                 input message: 'Déployer en production ?', ok: 'Déployer'
